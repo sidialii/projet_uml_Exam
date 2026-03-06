@@ -1,0 +1,20 @@
+# WampServer / Environment files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+
+# Application uploads (Ignore all files but keep the directory)
+src/uploads/*
+!src/uploads/.gitkeep
+
+# Sensitive scripts
+# src/setup.php
+src/reset_app.php
+
+# VS Code / IDE
+.vscode/
+.idea/
+.agents/
+.gemini/

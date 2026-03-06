@@ -1,0 +1,10 @@
+@startuml
+[*] --> Preinscription
+Preinscription --> Soumis : Deposer dossier
+Soumis --> EnCours : Debut revue
+EnCours --> Accepte : Validation Admin
+EnCours --> Refuse : Rejet Admin
+Accepte --> Inscrit : Paiement/Confirmation
+Inscrit --> [*]
+Refuse --> [*]
+@enduml

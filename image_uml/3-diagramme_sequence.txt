@@ -1,0 +1,18 @@
+@startuml
+actor Candidat
+participant "Interface Web" as UI
+participant "Service Inscription" as SI
+participant "Base de Données" as DB
+
+Candidat -> UI : Consulter formations
+UI -> DB : Get formations (etat=Publiée AND ouverte=True)
+DB --> UI : Liste formations
+Candidat -> UI : Se préinscrire(FormationID)
+UI -> SI : VerifierEligibilite()
+SI -> DB : Check dates & etat
+SI --> UI : OK
+Candidat -> UI : Uploader Dossier
+UI -> SI : SoumettreDossier(data)
+SI -> DB : Save Inscription(statut=Soumis)
+SI -> AE : Notification Email (Nouveau Dossier)
+@endum

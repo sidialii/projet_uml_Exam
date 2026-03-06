@@ -1,0 +1,8 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /projet_uml/src/
+
+# Redirige tout vers index.php sauf les fichiers/dossiers existants
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?$1 [QSA,L]

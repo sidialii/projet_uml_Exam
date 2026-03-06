@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+actor "Super Admin" as SA
+actor "Admin Établissement" as AE
+actor "Coordinateur" as CO
+actor "Candidat" as CA
+actor "Système (Timer)" as SYST
+
+package "Gestion des Inscriptions & Formations" {
+    usecase "Gérer Établissements & Admins" as UC1
+    usecase "Gérer Formations (CRUD)" as UC2
+    usecase "Publier Formation" as UC3
+    usecase "Ouvrir/Fermer Inscriptions" as UC4
+    usecase "Consulter Catalogue" as UC5
+    usecase "Déposer Dossier" as UC6
+    usecase "Valider/Rejeter Inscription" as UC7
+    usecase "Fermeture Auto (Date)" as UC8
+}
+
+SA -- UC1
+SA -- UC5
+AE -- UC2
+AE -- UC3
+AE -- UC7
+CO -- UC4
+CA -- UC5
+CA -- UC6
+SYST -- UC8
+
+UC6 .> UC5 : <<extend>>
+UC4 ..> UC3 : <<refers to>>
+@endum

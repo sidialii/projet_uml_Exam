@@ -1,0 +1,20 @@
+@startuml
+start
+:Consulter le catalogue;
+if (Formation publiée ?) then (oui)
+  if (Période ouverte ?) then (oui)
+    :Créer compte / Connexion;
+    :Sélectionner Formation;
+    :Remplir formulaire;
+    :Uploader documents;
+    :Soumettre dossier;
+    stop
+  else (non)
+    :Afficher "Inscriptions fermées";
+    stop
+  endif
+else (non)
+  :Formation invisible;
+  stop
+endif
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+class Utilisateur {
+    +String nom
+    +String email
+    +String password
+}
+
+class Role {
+    +String libelle
+}
+
+class Etablissement {
+    +String nom
+    +String code
+}
+
+class Formation {
+    +String libelle
+    +String description
+    +Enum etat {Brouillon, Publiee, Archivee}
+    +DateTime dateOuverture
+    +DateTime dateFermeture
+    +Boolean inscriptionsOuvertes
+}
+
+class Inscription {
+    +DateTime dateDepot
+    +Enum statut {Preinscription, Soumis, EnCours, Accepte, Refuse, Inscrit}
+    +String dossierPDF
+}
+
+Utilisateur "1..*" -- "1..*" Role : possède >
+Etablissement "1" *-- "0..*" Formation
+Formation "0..*" -- "1" Utilisateur : gérée par (Coordinateur)
+Utilisateur "1" -- "0..*" Inscription : effectue (Candidat)
+Formation "1" -- "0..*" Inscription
+Etablissement "1" -- "1" Utilisateur : géré par (Admin)
+@enduml
